@@ -1157,7 +1157,80 @@ async function generatePDF() {
 
     function imgDims(url){ return new Promise(function(res){ var im=new Image(); im.onload=function(){res({w:im.naturalWidth||200,h:im.naturalHeight||200});}; im.onerror=function(){res({w:200,h:200});}; im.src=url; }); }
     function readDataURL(file){ return new Promise(function(res){ var r=new FileReader(); r.onload=function(e){res(e.target.result);}; r.readAsDataURL(file); }); }
-    async function fileToImage(file){
+    // ── Image slimming ──────────────────────────────────────────────────────
+    // jsPDF embeds every picture exactly as it arrives, so a client's 8 MB phone photo
+    // still weighs 8 MB inside the tech pack even though it prints about 10 cm wide.
+    // Each image is re-encoded here first: the longest edge is capped and the result is
+    // saved as JPEG, keeping PNG only when the artwork really uses transparency so that
+    // cut-out logos do not end up on a black background.
+    var RB_MAX_EDGE = 1800;     // px on the longest side (~440 dpi in the artwork box)
+    var RB_JPEG_Q = 0.82;
+    var RB_SKIP_CHARS = 500000; // a data URL already lighter than this is left untouched
+
+    function rbTemAlfa(ctx, w, h) {
+      try {
+        var d = ctx.getImageData(0, 0, w, h).data;
+        for (var i = 3; i < d.length; i += 40) { if (d[i] < 250) return true; }
+        return false;
+      } catch(e) { return true; } // in doubt keep PNG: never flatten transparency
+    }
+
+    async function rbBitmap(url, tw, th) {
+      if (typeof createImageBitmap !== 'function') return null;
+      try {
+        var blob = await (await fetch(url)).blob();
+        try {
+          return await createImageBitmap(blob, { resizeWidth: tw, resizeHeight: th, resizeQuality: 'high' });
+        } catch(e) {
+          return await createImageBitmap(blob); // older Safari: no resize options
+        }
+      } catch(e) { return null; }
+    }
+
+    async function rbPrepImage(item) {
+      try {
+        if (!item || !item.url || item.url.indexOf('data:image/') !== 0) return item;
+        var w = item.iw || 0, h = item.ih || 0;
+        var maior = Math.max(w, h);
+        if (!maior) return item;
+        if (maior <= RB_MAX_EDGE && item.url.length < RB_SKIP_CHARS) return item;
+
+        var escala = Math.min(1, RB_MAX_EDGE / maior);
+        var tw = Math.max(1, Math.round(w * escala));
+        var th = Math.max(1, Math.round(h * escala));
+
+        var fim = document.createElement('canvas');
+        fim.width = tw; fim.height = th;
+        var fx = fim.getContext('2d');
+        fx.imageSmoothingEnabled = true; fx.imageSmoothingQuality = 'high';
+
+        var bmp = await rbBitmap(item.url, tw, th);
+        if (bmp) {
+          fx.drawImage(bmp, 0, 0, tw, th);
+          if (bmp.close) bmp.close();
+        } else {
+          var src = new Image();
+          await new Promise(function(res, rej){ src.onload = res; src.onerror = rej; src.src = item.url; });
+          // Two passes: one huge jump straight to the final size leaves jagged edges,
+          // and a full-size canvas would blow past the canvas limit on iPhones.
+          var mid = document.createElement('canvas');
+          mid.width = Math.min(w, tw * 2); mid.height = Math.min(h, th * 2);
+          var mx = mid.getContext('2d');
+          mx.imageSmoothingEnabled = true; mx.imageSmoothingQuality = 'high';
+          mx.drawImage(src, 0, 0, mid.width, mid.height);
+          fx.drawImage(mid, 0, 0, tw, th);
+        }
+
+        var alfa = /^data:image\/(png|webp|gif)/i.test(item.url) && rbTemAlfa(fx, tw, th);
+        var novo = alfa ? fim.toDataURL('image/png') : fim.toDataURL('image/jpeg', RB_JPEG_Q);
+        if (!novo || novo.length >= item.url.length) return item; // never make it heavier
+        return { url: novo, iw: tw, ih: th };
+      } catch(e) { console.warn('image resize failed', e); return item; }
+    }
+
+    async function fileToImage(file){ return await rbPrepImage(await fileToImageRaw(file)); }
+
+    async function fileToImageRaw(file){
       try {
         if (file.type && file.type.indexOf('image/')===0 && file.type!=='image/svg+xml'){
           var u = await readDataURL(file); var d = await imgDims(u); return {url:u, iw:d.w, ih:d.h};
@@ -1187,7 +1260,9 @@ async function generatePDF() {
     async function readImgs(inputId) {
       var input = document.getElementById(inputId); var out = [];
       if (!input || !input.files) return out;
-      for (var file of Array.from(input.files)) { var it = await fileToImage(file); if (it) out.push(it); }
+      // Only the first artwork of each group is placed in the PDF, so stop as soon as
+      // one decodes instead of decoding (and resizing) every file the client dropped.
+      for (var file of Array.from(input.files)) { var it = await fileToImage(file); if (it) { out.push(it); break; } }
       return out;
     }
     function readNames(inputId){ var i=document.getElementById(inputId); return (i&&i.files)?Array.from(i.files).map(function(f){return f.name;}):[]; }
@@ -1625,7 +1700,7 @@ async function generatePDF() {
         artX = M + mockW + 5;
       }
       var xImgs = []; var xinp = xb.querySelector('.xFiles');
-      if (xinp && xinp.files) { for (var xf of Array.prototype.slice.call(xinp.files)) { var xit = await fileToImage(xf); if (xit) xImgs.push(xit); } }
+      if (xinp && xinp.files) { for (var xf of Array.prototype.slice.call(xinp.files)) { var xit = await fileToImage(xf); if (xit) { xImgs.push(xit); break; } } }
       if (xImgs.length>0) {
         doc.setFillColor(252,252,252); doc.setDrawColor(218,218,218); doc.setLineWidth(0.3); doc.rect(artX, mockY, artW2, mockH, 'FD');
         placeImg(xImgs[0], artX+2, mockY+2, artW2-4, mockH-4);
