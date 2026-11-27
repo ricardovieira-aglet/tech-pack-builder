@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-27T16:44:12.696Z",
+  "generatedAt": "2026-11-27T17:07:56.970Z",
   "sp": [
     {
       "tamanho": "Big",
@@ -872,6 +872,48 @@
       "acabamento": "vintage",
       "tier_idx": 6,
       "preco": 13.5
+    },
+    {
+      "modelo": "320gsm Herringbone Chore Jacket",
+      "acabamento": "stock",
+      "tier_idx": 0,
+      "preco": 0
+    },
+    {
+      "modelo": "320gsm Herringbone Chore Jacket",
+      "acabamento": "stock",
+      "tier_idx": 1,
+      "preco": 0
+    },
+    {
+      "modelo": "320gsm Herringbone Chore Jacket",
+      "acabamento": "stock",
+      "tier_idx": 2,
+      "preco": 0
+    },
+    {
+      "modelo": "320gsm Herringbone Chore Jacket",
+      "acabamento": "stock",
+      "tier_idx": 3,
+      "preco": 0
+    },
+    {
+      "modelo": "320gsm Herringbone Chore Jacket",
+      "acabamento": "stock",
+      "tier_idx": 4,
+      "preco": 0
+    },
+    {
+      "modelo": "320gsm Herringbone Chore Jacket",
+      "acabamento": "stock",
+      "tier_idx": 5,
+      "preco": 0
+    },
+    {
+      "modelo": "320gsm Herringbone Chore Jacket",
+      "acabamento": "stock",
+      "tier_idx": 6,
+      "preco": 0
     },
     {
       "modelo": "330gsm Poly Hoodie",
@@ -1975,6 +2017,10 @@
   ],
   "amoBase": [
     {
+      "modelo": "110gsm Performance",
+      "preco": 0
+    },
+    {
       "modelo": "200gsm Regular T-shirt",
       "preco": 35
     },
@@ -1985,6 +2031,10 @@
     {
       "modelo": "300gsm T-shirt",
       "preco": 35
+    },
+    {
+      "modelo": "320gsm Herringbone Chore Jacket",
+      "preco": 0
     },
     {
       "modelo": "330gsm Poly Hoodie",
@@ -2017,6 +2067,10 @@
     {
       "modelo": "480gsm Zip-hoodie",
       "preco": 75
+    },
+    {
+      "modelo": "Knit Sweater",
+      "preco": 65
     },
     {
       "modelo": "Tote Bag",
@@ -2089,6 +2143,7 @@
     "200gsm Regular T-shirt",
     "300gsm Long Sleeve",
     "300gsm T-shirt",
+    "320gsm Herringbone Chore Jacket",
     "330gsm Poly Hoodie",
     "480gsm Crewneck",
     "480gsm Hoodie",
