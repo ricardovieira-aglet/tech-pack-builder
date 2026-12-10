@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-27T17:07:56.970Z",
+  "generatedAt": "2026-12-10T16:16:06.879Z",
   "sp": [
     {
       "tamanho": "Big",
@@ -2080,31 +2080,31 @@
   "amoSp": [
     {
       "n_cores": 1,
-      "acrescimo": 30
+      "acrescimo": 25
     },
     {
       "n_cores": 2,
-      "acrescimo": 55
+      "acrescimo": 50
     },
     {
       "n_cores": 3,
-      "acrescimo": 80
+      "acrescimo": 75
     },
     {
       "n_cores": 4,
-      "acrescimo": 105
+      "acrescimo": 100
     },
     {
       "n_cores": 5,
-      "acrescimo": 130
+      "acrescimo": 125
     },
     {
       "n_cores": 6,
-      "acrescimo": 155
+      "acrescimo": 150
     },
     {
       "n_cores": 7,
-      "acrescimo": 180
+      "acrescimo": 175
     }
   ],
   "amoEmb": [
