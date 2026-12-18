@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T17:10:11.495Z",
+  "generatedAt": "2026-12-18T17:11:40.964Z",
   "sp": [
     {
       "tamanho": "Big",
@@ -914,6 +914,48 @@
       "acabamento": "stock",
       "tier_idx": 6,
       "preco": 36
+    },
+    {
+      "modelo": "320gsm Herringbone Chore Jacket",
+      "acabamento": "vintage",
+      "tier_idx": 0,
+      "preco": 56.5
+    },
+    {
+      "modelo": "320gsm Herringbone Chore Jacket",
+      "acabamento": "vintage",
+      "tier_idx": 1,
+      "preco": 48.9
+    },
+    {
+      "modelo": "320gsm Herringbone Chore Jacket",
+      "acabamento": "vintage",
+      "tier_idx": 2,
+      "preco": 46.5
+    },
+    {
+      "modelo": "320gsm Herringbone Chore Jacket",
+      "acabamento": "vintage",
+      "tier_idx": 3,
+      "preco": 41.5
+    },
+    {
+      "modelo": "320gsm Herringbone Chore Jacket",
+      "acabamento": "vintage",
+      "tier_idx": 4,
+      "preco": 39.9
+    },
+    {
+      "modelo": "320gsm Herringbone Chore Jacket",
+      "acabamento": "vintage",
+      "tier_idx": 5,
+      "preco": 38.9
+    },
+    {
+      "modelo": "320gsm Herringbone Chore Jacket",
+      "acabamento": "vintage",
+      "tier_idx": 6,
+      "preco": 37.9
     },
     {
       "modelo": "330gsm Poly Hoodie",
