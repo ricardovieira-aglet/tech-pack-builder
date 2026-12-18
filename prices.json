@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T16:16:06.879Z",
+  "generatedAt": "2026-12-18T17:01:26.513Z",
   "sp": [
     {
       "tamanho": "Big",
@@ -1798,6 +1798,48 @@
       "preco": 24.9
     },
     {
+      "modelo": "480gsm Sweatpants",
+      "acabamento": "stock",
+      "tier_idx": 0,
+      "preco": 36.9
+    },
+    {
+      "modelo": "480gsm Sweatpants",
+      "acabamento": "stock",
+      "tier_idx": 1,
+      "preco": 34.9
+    },
+    {
+      "modelo": "480gsm Sweatpants",
+      "acabamento": "stock",
+      "tier_idx": 2,
+      "preco": 27.9
+    },
+    {
+      "modelo": "480gsm Sweatpants",
+      "acabamento": "stock",
+      "tier_idx": 3,
+      "preco": 25.9
+    },
+    {
+      "modelo": "480gsm Sweatpants",
+      "acabamento": "stock",
+      "tier_idx": 4,
+      "preco": 23.9
+    },
+    {
+      "modelo": "480gsm Sweatpants",
+      "acabamento": "stock",
+      "tier_idx": 5,
+      "preco": 22.9
+    },
+    {
+      "modelo": "480gsm Sweatpants",
+      "acabamento": "stock",
+      "tier_idx": 6,
+      "preco": 21.9
+    },
+    {
       "modelo": "480gsm Zip-hoodie",
       "acabamento": "other",
       "tier_idx": 0,
@@ -2151,6 +2193,7 @@
     "480gsm Short",
     "480gsm Straight Leg Sweatpant",
     "480gsm Sweatpant (elastic)",
+    "480gsm Sweatpants",
     "480gsm Zip-hoodie",
     "Knit Sweater"
   ]
